@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Notes</title>
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+    <div class="box" id="heading">
+        <button class="back" onclick="window.location.href='/'">Back to List</button>
+    </div>
+    <br>
+    <h1>Add a New Book</h1>
+    <form action="/add-book" method="post">
+        <input type="text" name="isbn" placeholder="ISBN" required autocomplete="off" autofocus="true" />
+        <button class="add" type="submit">Verify ISBN</button>
+    </form>
+    <% if (verified === 'yes') { %>
+        <h2 style="color: green;">ISBN Verified! You can now add the book.</h2>
+        <form action="/save-book" method="post">
+            <input type="text" name="notes" placeholder="Your Notes" required autocomplete="off" />
+            <button class="add" type="submit">Add Book</button>
+        </form>
+    <% } else if (verified === 'no') { %>
+        <h2 style="color: red;">Invalid ISBN. Please try again.</h2>
+    <% } else { %>
+        <h2>Enter an ISBN to verify.</h2>
+    <% } %>
+
+</body>

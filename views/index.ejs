@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Notes</title>
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+    <div class="box" id="heading">
+        <button class="add-book" onclick="window.location.href='/add-book'">Add Book</button>
+    </div>
+    <br>
+    <h1>Hanun's list of read books</h1>
+    <% for(let book of bookList) { %>
+        <div class="book-item">
+        <img src="https://covers.openlibrary.org/b/isbn/<%= book.isbn %>-M.jpg" alt="Book Cover" style="width:100px;height:auto;">
+        <h2><%= book.title %> by <%= book.author %></h2>
+        <p><%= book.notes %></p>
+        <form action="/delete-book" method="post">
+            <input type="hidden" name="bookId" value="<%= book.id %>">
+            <button type="submit">Delete Book</button>
+        </form>
+        <br>
+        </div>
+    <%} %>
+
+
+</body>
+<footer>
+    <p>© 2024 Hanun's Book Notes</p>
+</footer>
+</html>
